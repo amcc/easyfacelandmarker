@@ -1,5 +1,8 @@
 # 🚀 MediaPipe easyFaceLandmarker
 
+- [Use this code in the p5js editor](https://editor.p5js.org/amcc/sketches/ly90n2wk3)
+- [See the demo](https://lab.amcc.io/easyfacelandmarker)
+
 easyFaceLandmarker allows you to easily use [MediaPipe FaceLandmarker](https://ai.google.dev/edge/mediapipe/solutions/vision/face_landmarker) without worrying about the more advanced coding techniques and complexity. You can just have fun - then learn that stuff later. It can be used in 2 ways:
 
 1. For the beginner you can use this just like detecting the mouse. In p5js you can use the mouse to control things by using the p5js system variables: `mouseX` and `mouseY`. With easyFaceLandmarker you use the same style for key parts of the face like `noseX` and `noseY`, and simple numbers from `0` to `1` for facial expressions like `jawOpen`, `mouthSmileLeft` or `eyeBlinkLeft`. No loops or `if` statements needed! See the full list of options below.
@@ -96,6 +99,7 @@ rightEarY
 MediaPipe FaceLandmarker can detect 52 facial expressions (called blendshapes or categories). Each one gives you a number between `0` (relaxed) and `1` (full expression). You can use them directly as simple variables - no loops or `if` statements needed!
 
 **Eyes & Gaze**
+
 ```
 eyeBlinkLeft
 eyeBlinkRight
@@ -114,6 +118,7 @@ eyeLookOutRight
 ```
 
 **Eyebrows**
+
 ```
 browInnerUp
 browDownLeft
@@ -123,6 +128,7 @@ browOuterUpRight
 ```
 
 **Mouth & Jaw**
+
 ```
 jawOpen
 jawForward
@@ -154,6 +160,7 @@ mouthShrugUpper
 ```
 
 **Cheeks & Nose**
+
 ```
 cheekPuff
 cheekSquintLeft
@@ -268,7 +275,12 @@ Using two points lets drawings like glasses or hats grow as you lean closer and 
 
 ```js
 // distance between outer eye corners
-let eyeDist = dist(landmarks[33].x, landmarks[33].y, landmarks[263].x, landmarks[263].y);
+let eyeDist = dist(
+  landmarks[33].x,
+  landmarks[33].y,
+  landmarks[263].x,
+  landmarks[263].y,
+);
 
 // head tilt angle
 let tilt = atan2(leftEyeY - rightEyeY, leftEyeX - rightEyeX);

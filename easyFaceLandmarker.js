@@ -241,7 +241,7 @@ async function startFaceLandmarker(videoOrImage, options = {}, callback = null) 
 
   stopFaceLandmarker();
   const sessionId = _easyFaceSessionId;
-  _easyFaceFlipped = options.flipped ?? options.flipHorizontal ?? false;
+  _easyFaceFlipped = options.flipped ?? options.flipHorizontal ?? Boolean(videoOrImage?.flipped);
   _easyFaceCallback = callback || options.onResults || null;
 
   let input = videoOrImage;
